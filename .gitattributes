@@ -1,0 +1,6 @@
+* text=auto
+# The published chain files are hashed in index.json: the same bytes everywhere
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf

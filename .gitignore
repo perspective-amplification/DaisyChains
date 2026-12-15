@@ -1,0 +1,15 @@
+# Build output: tools/make_index.py builds the site
+site/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / tooling
+.vscode/
+.claude/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
