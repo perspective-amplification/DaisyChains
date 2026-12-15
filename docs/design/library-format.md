@@ -32,6 +32,15 @@ The site has `index.json` at its root and each chain file at the path the index 
 
 A library's address is the address of its `index.json`, or of the folder that holds it (the app adds `index.json`). For this library, the folder is the repository's GitHub Pages site.
 
+To be read by DaisyControl (from v1.5.0), a library is published as a site, as GitHub Pages publishes this one:
+
+- over `https` (DaisyControl also accepts `http` on `localhost` and `127.0.0.1`, to try a library before publishing it);
+- with its index and chain files served as `application/json`, so raw file links, served as `text/plain`, are refused;
+- with a header that lets other sites read the files, such as `Access-Control-Allow-Origin: *`, which GitHub Pages sends;
+- without a redirect to another site.
+
+DaisyControl sends no cookies or credentials with these requests.
+
 ## index.json
 
 ```json
