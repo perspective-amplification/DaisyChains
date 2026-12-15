@@ -4,7 +4,7 @@ Planned work for DaisyChains. What exists now is described in the [README](READM
 
 ## Done
 
-- [x] The library set up (2026-12-15): the base set (Fly, Mysterious, Parallel Delay, Sandman, Streets) copied from DaisyFX's `chains/` at d493b59 with `author` "Perspective Amplification", `licence` CC-BY-4.0, `format` 1 and `requires` 1.0.0, otherwise unchanged; `tools/make_index.py` and its tests; the check and Pages workflow. `requires` is 1.0.0 because the chain files are unchanged since DaisyFX v1.0.0, whose built-in configuration had all five. Checked locally: `make_index.py --check` passes, its tests pass, and DaisyControl `main` (ce96774) compiles each chain file. Not yet checked: the workflow on GitHub and the Pages site, which needs the repository's Pages source set to GitHub Actions.
+- [x] The library set up (2026-12-15): the base set (Fly, Mysterious, Parallel Delay, Sandman, Streets) copied from DaisyFX's `chains/` at d493b59 with `author` "Perspective Amplification", `licence` CC-BY-4.0, `format` 1 and `requires` 1.0.0, otherwise unchanged; `tools/make_index.py` and its tests; the check and Pages workflow. `requires` is 1.0.0 because the chain files are unchanged since DaisyFX v1.0.0, whose built-in configuration had all five. Checked locally: `make_index.py --check` passes, its tests pass, and DaisyControl `main` (ce96774) compiles each chain file. On GitHub (3f8ef9e): the first run's checks passed and its publishing failed until Pages was enabled; run 49545668764 (started by hand) published the site. Checked with curl: `index.json` is served as `application/json` with `Access-Control-Allow-Origin: *`, lists five chains, and each chain file matches its `sha256` and the repository's bytes.
 
 ## Next
 
