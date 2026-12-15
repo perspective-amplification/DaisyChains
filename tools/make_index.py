@@ -6,7 +6,8 @@ A library is library.json and chains/<key>.json, as
 docs/design/library-format.md lays out. Every chain is checked with
 DaisyFX's tools/chains/chainc.py, read from a DaisyFX checkout (by default
 ../DaisyFX, beside this repository). The site folder then gets index.json,
-built from the chain files, and a copy of each chain file, ready for GitHub
+built from the chain files, a copy of each chain file, and index.html, the
+page for people (tools/page.py, with page/ and vendor/), ready for GitHub
 Pages.
 
     python tools/make_index.py                    # check, and build site/
@@ -23,7 +24,11 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import re
+import shutil
 import sys
+
+import page
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 INDEX_FORMAT = 1
@@ -69,13 +74,16 @@ def read_library(root):
         raise LibraryError(f"library.json: {e}")
     if not isinstance(library, dict):
         raise LibraryError("library.json: a JSON object")
-    extra = set(library) - {"name", "description", "note"}
+    extra = set(library) - {"name", "description", "source", "note"}
     if extra:
         raise LibraryError(f"library.json: unknown field(s) {', '.join(sorted(extra))}")
+    source = library.get("source")
+    if source is not None and not (isinstance(source, str) and re.fullmatch(r"https://[^\s\"<>]{1,200}", source)):
+        raise LibraryError("library.json: source: an https address")
     return {
         "name": text(library.get("name"), NAME_LEN, "library.json: name"),
         "description": text(library.get("description", ""), DESCRIPTION_LEN, "library.json: description", allow_empty=True),
-    }
+    }, source
 
 
 def effects_of(node, found):
@@ -88,9 +96,10 @@ def effects_of(node, found):
 
 
 def build(root, chainc):
-    """Returns (index, files): the index as a dict, and each chain file's
-    path in the library with its bytes, as they are to be published."""
-    library = read_library(root)
+    """Returns (index, files, source): the index as a dict, each chain file's
+    path in the library with its bytes, as they are to be published, and the
+    library's source address from library.json, or None."""
+    library, source = read_library(root)
     paths = sorted((root / "chains").glob("*.json"))
     if not paths:
         raise LibraryError("chains/: no chain files")
@@ -126,16 +135,16 @@ def build(root, chainc):
     size = len(index_bytes(index))
     if size > MAX_INDEX_BYTES:
         raise LibraryError(f"index.json: {size} bytes, more than an index may be ({MAX_INDEX_BYTES})")
-    return index, files
+    return index, files, source
 
 
 def index_bytes(index):
     return (json.dumps(index, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
-def write_site(out, index, files):
-    """Writes index.json and the chain files into out, and removes chain files
-    a previous build left there that the library no longer has."""
+def write_site(out, index, files, source=None, root=ROOT):
+    """Writes index.json, the chain files and the page into out, and removes
+    chain files a previous build left there that the library no longer has."""
     chains = out / "chains"
     chains.mkdir(parents=True, exist_ok=True)
     keep = {pathlib.PurePosixPath(f).name for f, _ in files}
@@ -145,6 +154,14 @@ def write_site(out, index, files):
     for name, data in files:
         (out / name).write_bytes(data)
     (out / "index.json").write_bytes(index_bytes(index))
+    for folder in ("icons", "vendor"):
+        if (out / folder).exists():
+            shutil.rmtree(out / folder)
+    shutil.copytree(root / "page" / "icons", out / "icons")
+    shutil.copytree(root / "vendor", out / "vendor")
+    shutil.copyfile(root / "page" / "style.css", out / "style.css")
+    sizes = {f: len(data) for f, data in files}
+    (out / "index.html").write_bytes(page.render(index, sizes, source).encode("utf-8"))
 
 
 def main():
@@ -154,7 +171,7 @@ def main():
     parser.add_argument("--out", type=pathlib.Path, default=ROOT / "site", help="the site folder to build")
     args = parser.parse_args()
     try:
-        index, files = build(ROOT, load_chainc(args.daisyfx))
+        index, files, source = build(ROOT, load_chainc(args.daisyfx))
     except LibraryError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
@@ -162,7 +179,7 @@ def main():
     if args.check:
         print(f"{len(files)} chain(s) checked: {keys}")
         return 0
-    write_site(args.out, index, files)
+    write_site(args.out, index, files, source)
     print(f"{len(files)} chain(s) checked and written to {args.out}: {keys}")
     return 0
 

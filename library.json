@@ -1,4 +1,5 @@
 {
   "name": "Perspective Amplification chains",
-  "description": "The base set of chains for DaisyFX, from Perspective Amplification."
+  "description": "The base set of chains for DaisyFX, from Perspective Amplification.",
+  "source": "https://github.com/perspective-amplification/DaisyChains"
 }

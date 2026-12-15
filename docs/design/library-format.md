@@ -17,6 +17,7 @@ chains/<key>.json    one chain to a file, named for its key
 | --- | --- | --- |
 | `name` | yes | text, 1-60 characters |
 | `description` | no | text, 0-500 characters |
+| `source` | no | the library's repository, an `https` address; shown on the page, not in the index |
 | `note` | no | free text for readers, not published |
 
 Text here and in the index is Unicode without control characters. Any other field is an error.
@@ -27,7 +28,7 @@ Each chain file must pass DaisyFX's `tools/chains/chainc.py` (structure, referen
 
 ## Published
 
-The site has `index.json` at its root and each chain file at the path the index gives, byte for byte as in the repository. Files are UTF-8 JSON with LF line endings (`.gitattributes`), so the bytes, and their hashes, are the same whatever system checked them out.
+The site has `index.json` at its root and each chain file at the path the index gives, byte for byte as in the repository. Beside them is `index.html`, a page for people listing the chains with download links and a link to `index.json`, built from the same index (`tools/page.py`), with its style sheet, fonts and marks (`style.css`, `vendor/`, `icons/`). An app reads `index.json`, never the page. Files are UTF-8 JSON with LF line endings (`.gitattributes`), so the bytes, and their hashes, are the same whatever system checked them out.
 
 A library's address is the address of its `index.json`, or of the folder that holds it (the app adds `index.json`). For this library, the folder is the repository's GitHub Pages site.
 

@@ -8,7 +8,7 @@ A chain is a set of effects joined in series and parallel, with its own controls
 | --- | --- |
 | Chains | Fly, Mysterious, Parallel Delay, Sandman and Streets, in [chains/](chains) |
 | Needs | DaisyFX v1.0.0 or later; DaisyControl from its next release after v1.3.0, which reads a chain's credits (v1.3.0 refuses these files) |
-| Published at | https://perspective-amplification.github.io/DaisyChains/ (GitHub Pages, from `main`): `index.json` and the chain files |
+| Published at | https://perspective-amplification.github.io/DaisyChains/ (GitHub Pages, from `main`): a page listing the chains, `index.json` for apps, and the chain files |
 | Licence | Chains CC BY 4.0; the tools GPL-3.0-or-later (see [Licence](#licence)) |
 | Standard | [software-repo-standard](https://github.com/perspective-amplification/standards/blob/main/software-repo-standard.md) |
 
@@ -21,9 +21,10 @@ Download a chain file and add it to a configuration in DaisyControl's configurat
 Copy this repository's layout:
 
 ```
-library.json          your library's name and description
+library.json          your library's name, description and source address
 chains/<key>.json     your chains, each with author, licence and requires
-tools/make_index.py   the check and index script, unchanged
+tools/                the check, index and page scripts, unchanged
+page/, vendor/        the page's style sheet, marks, style tokens and fonts, unchanged
 .github/workflows/    the check and Pages workflow, unchanged
 ```
 
@@ -35,7 +36,7 @@ The check needs a DaisyFX checkout beside this repository (`../DaisyFX`), for it
 
 ```sh
 python tools/make_index.py --check          # check every chain
-python tools/make_index.py                  # check, and build site/ (index.json and the chain files)
+python tools/make_index.py                  # check, and build site/ (the page, index.json and the chain files)
 python -m unittest discover -s test         # the script's tests
 ```
 
@@ -57,7 +58,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are under the licences bel
 Copyright (c) 2026 Oliver Gardiner and the authors named in each chain.
 
 - **Chains** (`chains/`, `library.json`) are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0): share and adapt them, giving credit to the author each chain names. See [chains/LICENSE.md](chains/LICENSE.md). This is an exception to the standard's GPL-3.0-or-later, for a reason: chains are small data files that go into configurations people build and share, and their authors should keep the credit. CC BY 4.0 is compatible with GPLv3, so DaisyFX can carry chains in its built-in configuration with the credits in its notice.
-- **Tools, tests and workflows** are GPL-3.0-or-later: see [LICENSE](LICENSE).
+- **Tools, tests, workflows and the page** are GPL-3.0-or-later: see [LICENSE](LICENSE).
+- **Fonts** (Inter, JetBrains Mono) are under the SIL Open Font License 1.1, with their licences beside them in `vendor/fonts/`.
 
 Third-party components: see [docs/third-party.md](docs/third-party.md).
 
