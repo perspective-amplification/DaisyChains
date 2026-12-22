@@ -89,7 +89,7 @@ def read_library(root):
 def effects_of(node, found):
     if "effect" in node:
         found.add(node["effect"])
-    for kind in ("series", "parallel"):
+    for kind in ("series", "parallel", "split"):
         for child in node.get(kind, []):
             effects_of(child, found)
     return found

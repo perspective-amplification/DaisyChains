@@ -95,7 +95,7 @@ What a library serves is untrusted data, like a file the user opens or what a pe
 - Use a chain file only if its SHA-256 matches its entry's `sha256`.
 - Check the chain fully, as from any file, before adding it, and show text only as text, never as HTML.
 
-These limits are chosen, not measured: the five chains of the base set are about 18 KB together.
+These limits are chosen, not measured: the five chains of the base set were about 18 KB together.
 
 ## Changes
 
