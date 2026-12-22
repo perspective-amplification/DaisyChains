@@ -46,8 +46,8 @@ python -m unittest discover -s test         # the script's tests
 
 | Project | Contents | Tested with this repository |
 |---------|----------|-----------------------------|
-| [DaisyFX](https://github.com/perspective-amplification/DaisyFX) | Pedal firmware; the chain JSON form and `chainc.py` | `main` from d493b59 (after v1.1.0), which checks a chain's credits. The base set runs on v1.0.0 and v1.1.0. |
-| [DaisyControl](https://github.com/perspective-amplification/DaisyControl) | The control app, which adds chains to configurations | `main` from ce96774 (after v1.3.0), not yet released |
+| [DaisyFX](https://github.com/perspective-amplification/DaisyFX) | Pedal firmware; the chain JSON form and `chainc.py` | `main` from d493b59 (after v1.1.0), which checks a chain's credits. The base set runs on v1.0.0 and v1.1.0; Wet/Dry/Wet and Exciter on v1.5.0. |
+| [DaisyControl](https://github.com/perspective-amplification/DaisyControl) | The control app, which adds chains to configurations | v1.13.0, which has a copy of this library built in |
 
 ## Contributing
 
