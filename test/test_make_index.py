@@ -61,7 +61,7 @@ class MakeIndexTests(unittest.TestCase):
         self.assertEqual(keys, ["exciter", "fly", "mysterious", "parallel_delay", "sandman", "streets", "wet_dry_wet"])
         fly = index["chains"][keys.index("fly")]
         self.assertEqual(list(fly), ["file", "key", "name", "note", "author", "licence", "effects", "format", "requires", "sha256"])
-        self.assertEqual(fly["effects"], ["autowah_v2", "delay"])
+        self.assertEqual(fly["effects"], ["autowah_v2", "compressor", "delay", "tone_stack"])
         self.assertEqual(index["chains"][keys.index("wet_dry_wet")]["effects"],
                          ["compressor", "detune", "drive", "filter", "reverb"], "those inside a split too")
         data = dict(files)["chains/fly.json"]
