@@ -58,12 +58,12 @@ class MakeIndexTests(unittest.TestCase):
         self.assertEqual(index["format"], 1)
         self.assertEqual(index["name"], "Perspective Amplification chains")
         keys = [c["key"] for c in index["chains"]]
-        self.assertEqual(keys, ["fly", "mysterious", "parallel_delay", "sandman", "streets", "wet_dry_wet"])
-        fly = index["chains"][0]
+        self.assertEqual(keys, ["exciter", "fly", "mysterious", "parallel_delay", "sandman", "streets", "wet_dry_wet"])
+        fly = index["chains"][keys.index("fly")]
         self.assertEqual(list(fly), ["file", "key", "name", "note", "author", "licence", "effects", "format", "requires", "sha256"])
         self.assertEqual(fly["effects"], ["autowah_v2", "delay"])
-        self.assertEqual(index["chains"][5]["effects"],
-                         ["chorus", "compressor", "drive", "reverb", "tone_stack"], "those inside a split too")
+        self.assertEqual(index["chains"][keys.index("wet_dry_wet")]["effects"],
+                         ["compressor", "detune", "drive", "filter", "reverb"], "those inside a split too")
         data = dict(files)["chains/fly.json"]
         self.assertEqual(fly["sha256"], hashlib.sha256(data).hexdigest())
         self.assertEqual(data, (self.lib.root / "chains" / "fly.json").read_bytes(), "published as it is")
@@ -76,7 +76,7 @@ class MakeIndexTests(unittest.TestCase):
         make_index.write_site(out, index, files)
         self.assertEqual(json.loads((out / "index.json").read_text(encoding="utf-8")), index)
         self.assertEqual(sorted(p.name for p in (out / "chains").iterdir()),
-                         ["fly.json", "mysterious.json", "parallel_delay.json", "sandman.json", "streets.json",
+                         ["exciter.json", "fly.json", "mysterious.json", "parallel_delay.json", "sandman.json", "streets.json",
                           "wet_dry_wet.json"])
 
     def test_the_page_lists_every_chain_and_links_the_index(self):
