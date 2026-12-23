@@ -58,7 +58,7 @@ class MakeIndexTests(unittest.TestCase):
         self.assertEqual(index["format"], 1)
         self.assertEqual(index["name"], "Perspective Amplification chains")
         keys = [c["key"] for c in index["chains"]]
-        self.assertEqual(keys, ["ducked", "exciter", "fly", "how_soon", "mysterious", "parallel_delay", "sandman", "streets", "waterfall", "wet_dry_wet"])
+        self.assertEqual(keys, ["ducked", "exciter", "fly", "how_soon", "mysterious", "parallel_delay", "sandman", "slide_harmony", "streets", "synth_lead", "waterfall", "wet_dry_wet"])
         fly = index["chains"][keys.index("fly")]
         self.assertEqual(list(fly), ["file", "key", "name", "note", "author", "licence", "effects", "format", "requires", "sha256"])
         self.assertEqual(fly["effects"], ["autowah_v2", "compressor", "delay", "tone_stack"])
@@ -76,7 +76,7 @@ class MakeIndexTests(unittest.TestCase):
         make_index.write_site(out, index, files)
         self.assertEqual(json.loads((out / "index.json").read_text(encoding="utf-8")), index)
         self.assertEqual(sorted(p.name for p in (out / "chains").iterdir()),
-                         ["ducked.json", "exciter.json", "fly.json", "how_soon.json", "mysterious.json", "parallel_delay.json", "sandman.json", "streets.json",
+                         ["ducked.json", "exciter.json", "fly.json", "how_soon.json", "mysterious.json", "parallel_delay.json", "sandman.json", "slide_harmony.json", "streets.json", "synth_lead.json",
                           "waterfall.json", "wet_dry_wet.json"])
 
     def test_the_page_lists_every_chain_and_links_the_index(self):

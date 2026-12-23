@@ -6,7 +6,7 @@ A chain is a set of effects joined in series and parallel, with its own controls
 
 | | |
 | --- | --- |
-| Chains | Fly, Mysterious, Parallel Delay, Sandman, Streets, Exciter, Wet/Dry/Wet, Waterfall, How Soon and Ducked Ambience, in [chains/](chains): DaisyFX's standard chains, changed here and copied into its built-in configuration. Exciter and Wet/Dry/Wet need DaisyFX v1.5.0, and are built in from its next release after v1.6.0 |
+| Chains | Fly, Mysterious, Parallel Delay, Sandman, Streets, Exciter, Wet/Dry/Wet, Waterfall, How Soon, Ducked Ambience, Slide Harmony and Synth Lead, in [chains/](chains): DaisyFX's standard chains, changed here and copied into its built-in configuration. Exciter and Wet/Dry/Wet need DaisyFX v1.5.0, and are built in from its next release after v1.6.0; Slide Harmony needs v1.10.1, and it and Synth Lead are built in from the next release after that |
 | Needs | DaisyFX v1.0.0 or later, or what a chain's `requires` says; DaisyControl from its next release after v1.3.0, which reads a chain's credits (v1.3.0 refuses these files) |
 | Published at | https://perspective-amplification.github.io/DaisyChains/ (GitHub Pages, from `main`): a page listing the chains, `index.json` for apps, and the chain files |
 | Licence | Chains CC BY 4.0; the tools GPL-3.0-or-later (see [Licence](#licence)) |
